@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ma-verify — automated internal-consistency verification of meta-analysis outputs</title>
+  <style>
+    body { font: 16px/1.6 system-ui, sans-serif; max-width: 720px; margin: 2.5rem auto; padding: 0 1rem; color: #1a1a1a; }
+    h1 { font-size: 1.4rem; line-height: 1.3; }
+    .body { background: #f6f8fa; border-left: 4px solid #2563eb; padding: 1rem 1.2rem; border-radius: 6px; }
+    table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 0.95rem; }
+    th, td { border: 1px solid #d0d7de; padding: 0.4rem 0.6rem; text-align: left; }
+    th { background: #f0f3f6; }
+    code { background: #eef1f4; padding: 0.1rem 0.35rem; border-radius: 4px; }
+    .muted { color: #555; font-size: 0.9rem; }
+  </style>
+</head>
+<body>
+  <h1>Automated internal-consistency verification of meta-analysis outputs</h1>
+  <p class="muted">E156 micro-paper · 2026-06-02 · tool: <code>overmind ma-verify</code></p>
+
+  <p class="body">Can AI-assisted evidence-synthesis outputs be automatically verified for internal statistical consistency at scale, rather than trusted or manually audited? We examined 850 random-effects comparisons from 4,424 Cochrane meta-analyses, each reporting pooled effect, standard and Hartung-Knapp errors, intervals, heterogeneity, and significance. A deterministic open tool, ma-verify, tested nine prespecified invariants per comparison, including interval containment, significance&ndash;interval agreement, conclusion-change flags, and I-squared&ndash;tau-squared coherence. The primary estimand, the proportion of comparisons satisfying every applicable invariant, was complete: all 850 passed interval and significance checks, and no conclusion-flag or heterogeneity-coherence contradiction was found. Robustness probing flagged 182 comparisons where the Hartung-Knapp error degenerated to zero at small study counts, reflecting known small-sample instability rather than transcription error. Machine-checkable invariants can independently confirm published synthesis outputs cohere, converting reproducibility from manual audit into a fast, deterministic, repeatable gate. The checker verifies internal statistical consistency, not data fabrication, study eligibility, or clinical validity, and was demonstrated on a single curated corpus.</p>
+
+  <h2>Results (850 comparisons)</h2>
+  <table>
+    <tr><th>Invariant</th><th>Outcome</th></tr>
+    <tr><td>CI contains point estimate</td><td>850 / 850 pass</td></tr>
+    <tr><td>Significance &harr; CI excludes null (std)</td><td>850 / 850 pass</td></tr>
+    <tr><td>Conclusion-change flag correctness</td><td>no contradiction (checkable subset)</td></tr>
+    <tr><td>I&sup2; / &tau;&sup2; coherence</td><td>no gross incoherence</td></tr>
+    <tr><td>SE-ratio integrity</td><td>850 / 850 pass</td></tr>
+    <tr><td>Small-study HKSJ SE degenerate to 0</td><td>182 flagged (review)</td></tr>
+  </table>
+
+  <h2>Scope &amp; attribution</h2>
+  <p class="muted">Contributes the verification tool + independent re-check. The effect
+  estimates and the standard-vs-HKSJ comparison are from the source MAFI study
+  (accepted, <em>Research Synthesis Methods</em>). Verifies internal statistical
+  consistency only &mdash; not fabrication, eligibility, or clinical validity.</p>
+
+  <h2>Reproduce</h2>
+  <p><code>overmind ma-verify --csv &lt;pairwise70&gt;/analysis/comparison_output/MA4_HKSJ_comparison.csv</code></p>
+  <p class="muted">Tool: <code>overmind/intelligence/ma_verify.py</code> (github.com/mahmood726-cyber/overmind).
+  Data: github.com/mahmood726-cyber/pairwise70 (not duplicated here).</p>
+</body>
+</html>
