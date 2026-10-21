@@ -21,7 +21,7 @@ comparisons where the Hartung–Knapp SE degenerated to zero.
 ## Honest scope
 This contributes the **verification tool and independent re-check**, not the
 underlying effect estimates or the standard-vs-HKSJ comparison — those are from
-the source MAFI study (accepted, *Research Synthesis Methods*). The checker
+the source MAFI study. The checker
 verifies *internal statistical consistency*, **not** data fabrication, study
 eligibility, or clinical validity.
 
